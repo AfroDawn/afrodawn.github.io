@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfroDawn Games</title>
+<meta name="claude:search" content="The website for AfroDawn Games, an independent game studio, featuring its first game LOCOCHO, a free Crazy 8s roguelike set at a family cookout. Visitors can play the game in the browser, read the devlog of update notes and learn about the studio. Warm night-time cookout look with sunset orange, string lights and cartoon card art, like an indie game studio homepage or itch.io-style game page.">
+<meta name="description" content="AfroDawn Games is an independent game studio. Play LOCOCHO, the Crazy 8s roguelike, free in your browser.">
+<meta property="og:title" content="AfroDawn Games: play LOCOCHO free">
+<meta property="og:description" content="Crazy 8s. Cookout rules. A free card roguelike you can play right in your browser.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#1d0f17;--night2:#2b1c0f;--wood:#4a2f17;--paper:#fbf2db;--ink:#3a1e10;--hot:#ff8c1f;--deep:#db4a14;--gold:#ffc94a;--soft:#e9d6b8;--line:rgba(251,242,219,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--paper);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:24px}
+a{color:var(--gold)}a:hover{color:var(--hot)}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.6em 1.4em;border-radius:14px;font:22px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.02em;text-decoration:none;border:0;cursor:pointer;background:var(--hot);color:var(--ink);box-shadow:0 5px 0 var(--deep);transition:transform .12s}
+.btn:hover{color:var(--ink);transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--deep)}
+.btn.alt{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+.btn.alt:hover{color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(29,15,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);font:22px/1 "Luckiest Guy",Impact,sans-serif;margin-right:auto}
+.brand img{width:44px;height:44px;object-fit:contain}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--paper);text-decoration:none;font-weight:800;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a[aria-current=page]{background:rgba(255,140,31,.16);color:var(--gold)}
+
+/* hero */
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;background:#120a0e url(img/hero.webp) center 30%/cover no-repeat;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,15,23,0) 30%,rgba(29,15,23,.75) 68%,var(--night) 100%)}
+.hero .wrap{width:100%;padding-block:40px 56px}
+.hero img.logo{width:min(560px,90%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.hero p{font-size:clamp(18px,2.2vw,22px);font-weight:700;max-width:34em;margin:.6em 0 1.2em;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+
+/* bands */
+section.band{padding:clamp(48px,7vw,88px) 0}
+.band.wood{background:linear-gradient(180deg,var(--night2),#24160b)}
+.band.paper{background:var(--paper);color:var(--ink)}
+.band.paper a{color:var(--deep)}
+.lede{font-size:19px;max-width:42em;color:var(--soft)}
+.paper .lede{color:var(--ink)}
+
+/* games grid */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:28px}
+.card{background:#2a1810;border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:920/430;object-fit:cover;width:100%}
+.card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .body p{margin:0;color:var(--soft)}
+.card .body .btns{margin-top:auto;padding-top:8px}
+.tag{display:inline-block;background:var(--hot);color:var(--ink);font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;align-self:flex-start}
+.card.soon{border-style:dashed;justify-content:center;align-items:center;text-align:center;min-height:280px;background:repeating-linear-gradient(45deg,#24140d 0 18px,#2a1810 18px 36px)}
+.card.soon .body{align-items:center;justify-content:center}
+
+/* split */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+
+/* game page */
+.player{position:relative;aspect-ratio:16/9;width:100%;border-radius:20px;overflow:hidden;background:#120a0e url(img/lococho-key-art.webp) center/cover;border:3px solid var(--wood);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.player .start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:radial-gradient(circle,rgba(0,0,0,.15),rgba(0,0,0,.55))}
+.player .start .btn{font-size:clamp(24px,4vw,36px);padding:.6em 1.6em}
+.player .start small{font-weight:800;text-shadow:0 2px 6px #000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.player-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0 0}
+.player-bar span{color:var(--soft);font-weight:700}
+.small-btn{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:800 16px Nunito,sans-serif;cursor:pointer}
+.small-btn:hover{border-color:var(--gold);color:var(--gold)}
+.feats{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.feats li{background:#fff8e8;border-radius:16px;padding:18px 20px;border-left:6px solid var(--hot)}
+.feats b{display:block;font:22px/1.1 "Luckiest Guy",Impact,sans-serif;font-weight:400;color:var(--deep);margin-bottom:4px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gallery figure{flex:0 0 min(86%,640px);scroll-snap-align:start;margin:0}
+.gallery img{border-radius:14px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.gallery figcaption{font-size:15px;color:var(--soft);margin-top:6px}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.gal-head h2{margin:0}
+
+/* devlog */
+.post{background:#2a1810;border:2px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px);margin-top:28px}
+.post .ver{display:inline-block;background:var(--hot);color:var(--ink);font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.post h2{font-size:clamp(26px,3.6vw,38px)}
+.post h3{color:var(--gold);margin-top:1.4em}
+.post p,.post li{max-width:44em}
+.post img{border-radius:14px;margin:18px 0 4px}
+.post figcaption{font-size:15px;color:var(--soft);margin-bottom:12px}
+.post details{margin-top:14px}
+.post summary{cursor:pointer;font-weight:800;color:var(--gold);min-height:44px;display:flex;align-items:center}
+.post code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.teaser{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(20px,3vw,40px);align-items:center}
+.teaser img{border-radius:18px}
+
+/* about */
+.about-logo{width:min(360px,80%);margin:0 auto}
+
+footer{background:#120a0e;padding:36px 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+footer nav a{font-weight:700}
+
+[data-view][hidden]{display:none!important}
+@media(max-width:600px){header .wrap{padding-block:6px}.brand span{display:none}nav a{padding:8px 9px;font-size:15px}.hero{min-height:62vh;background-position:62% 30%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="img/afrodawn-logo.webp" alt="" width="44" height="44"><span>AfroDawn Games</span></a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#lococho" data-nav="lococho">LOCOCHO</a>
+      <a href="#devlog" data-nav="devlog">Devlog</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div data-view="home">
+  <section class="hero">
+    <div class="wrap">
+      <img class="logo" src="img/lococho-logo.webp" alt="LOCOCHO: Crazy 8s. Cookout rules." width="900" height="380">
+      <p>The Crazy 8s roguelike. Take on the whole family, one cookout table at a time. Free to play right in your browser.</p>
+      <div class="btns">
+        <a class="btn" href="#lococho">Play now</a>
+        <a class="btn alt" href="https://afrodawngames.itch.io/lococho">Also on itch.io</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Our games</h2>
+      <p class="lede">Made by AfroDawn Games. Free to play, with more on the way.</p>
+      <div class="games">
+        <article class="card">
+          <img src="img/lococho-wide.webp" alt="Abuelita and the family holding their cards at the cookout" width="920" height="430" loading="lazy">
+          <div class="body">
+            <span class="tag">Early Access · v0.4.0</span>
+            <h3>LOCOCHO</h3>
+            <p>Crazy 8s at the family cookout. Beat every relative at every table, mix drinks for power-ups, and make it out before the street lights come on.</p>
+            <div class="btns"><a class="btn" href="#lococho">Play free</a></div>
+          </div>
+        </article>
+        <article class="card soon">
+          <div class="body">
+            <h3>Next game</h3>
+            <p>Something new is on the grill. Follow the devlog to hear about it first.</p>
+            <a class="btn alt" href="#devlog">Read the devlog</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wood">
+    <div class="wrap teaser">
+      <img src="img/devlog/0.4.0/1-new-table.webp" alt="The new table, with your drinks standing right on the wood" loading="lazy"><div><span class="tag">Latest update · v0.4.0</span><h2 style="margin-top:12px">A Whole New Table</h2><p>Pull up a chair, because we got a new table. The whole cookout has been redrawn, the cards catch fire, Kings finally do something worth holding on to, and Multi is now personal. This is the biggest update LOCOCHO has had.</p><div class="btns"><a class="btn" href="#v0-4-0">Read the update</a><a class="btn alt" href="#devlog">All updates</a></div></div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap split">
+      <img src="img/afrodawn-logo.webp" alt="AfroDawn Game Studio logo" class="about-logo" width="600" height="553" loading="lazy">
+      <div>
+        <h2>Who we are</h2>
+        <p class="lede">AfroDawn Games is an independent studio making games with big personality and a lot of heart. We take the games people grew up playing with family and turn them into something new.</p>
+        <a class="btn" href="#about">More about us</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LOCOCHO -->
+<div data-view="lococho" hidden>
+  <section class="band">
+    <div class="wrap">
+      <h1>LOCOCHO</h1>
+      <div class="player" id="player">
+        <div class="start" id="start">
+          <button class="btn" id="play" type="button">Play LOCOCHO</button>
+          <small>Free · plays in your browser</small>
+        </div>
+      </div>
+      <div class="player-bar">
+        <span>Version 0.4.0 Early Access</span>
+        <div class="btns">
+          <button class="small-btn" id="fs" type="button" hidden>Full screen</button>
+          <a class="small-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://afrodawngames.itch.io/lococho">Also on itch.io</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <h2>Crazy 8s. Cookout rules.</h2>
+      <p class="lede">Everybody knows Crazy 8s. Nobody knows it like this family. Sit down at their picnic tables, match suits and numbers, and knock every relative out of the game before the night runs out.</p>
+      <ul class="feats">
+        <li><b>A table for every crowd</b>From the kids' swing set to Abuelita's patio, each table has its own crew, and every head of the table has a trick up their sleeve.</li>
+        <li><b>Mix your drinks</b>Grab ingredients from the Cooler and mix them into cocktails that bend the rules in your favor.</li>
+        <li><b>The sky is the clock</b>The sun goes down as the deck runs out. When the street lights come on, it's last call.</li>
+        <li><b>Earn their Respect</b>Win Respect for every knockout and spend it in the shop to build a stronger run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band wood">
+    <div class="wrap">
+      <div class="gal-head">
+        <h2>Around the cookout</h2>
+        <div class="btns"><button class="small-btn" type="button" data-gal="-1" aria-label="Previous picture">Previous</button><button class="small-btn" type="button" data-gal="1" aria-label="Next picture">Next</button></div>
+      </div>
+      <div class="gallery" id="gallery" tabindex="0" aria-label="LOCOCHO screenshots">
+        <figure><img src="img/devlog/0.4.0/1-new-table.webp" alt="The picnic table, with drinks standing on the wood" loading="lazy" width="1100" height="619"><figcaption>The new table, with your drinks right on the wood</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/4-backyard-map.webp" alt="Map of all eight tables in one backyard" loading="lazy" width="1100" height="619"><figcaption>All eight tables, one backyard</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/2-max-multi.webp" alt="A relative having a bad night" loading="lazy" width="1100" height="619"><figcaption>Junior is having a bad night</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/6-capicua.webp" alt="Abuelo Tito's dominoes, three up" loading="lazy" width="1100" height="619"><figcaption>Abuelo Tito plays dominoes</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/3-serving-table.webp" alt="The serving table" loading="lazy" width="1100" height="619"><figcaption>A place for everything</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/5-abuelita-menu.webp" alt="Abuelita on the menu screen" loading="lazy" width="1100" height="619"><figcaption>She's been expecting you</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DEVLOG -->
+<div data-view="devlog" hidden>
+  <section class="band">
+    <div class="wrap">
+      <h1>Devlog</h1>
+      <p class="lede">Every LOCOCHO update, with what changed and why.</p>
+      <article class="post" id="v0-4-0"><span class="ver">v0.4.0</span><h2>A Whole New Table</h2><p>Pull up a chair, because we got a new table. The whole cookout has been redrawn, the cards catch fire, Kings finally do something worth holding on to, and Multi is now personal. This is the biggest update LOCOCHO has had.</p><figure><img src="img/devlog/0.4.0/1-new-table.webp" alt="The new table, with your drinks standing right on the wood" loading="lazy"><figcaption>The new table, with your drinks standing right on the wood</figcaption></figure><details><summary>Read the full notes</summary><h3>A real backyard</h3><p>The game now happens at an actual picnic table, with the family sitting around it. They hold their cards, throw them, cheer, get mad and slump when they bust.</p><ul><li><strong>The sky is the clock.</strong> The sun goes down as the deck runs out, and the streetlamp flickers on when the night is almost over.</li><li><strong>Every table has its own corner of the yard</strong>, from the kids' swing set to Abuelita's patio at night.</li><li><strong>Your drinks stand on the table.</strong> Each glass is split into sips: they drain as the drink fires, the last sip glows, and they fill back up on your turn. Cocktails get their own glass and garnish.</li><li><strong>Big arrows point at whoever's next</strong>, so a reverse never leaves you guessing.</li><li>There's a dog. He's a good boy.</li></ul><h3>Cards that cook</h3><p>Brand new card faces, with a hot sauce heart, a spatula spade, a charcoal club and a grill-grate diamond. Cards you can play glow, and action cards you can play burn.</p><p>Action cards hit harder too. A Draw 2's badge flies off the card at whoever has to draw, skips get stamped on somebody's face, and a banner shows who threw it and who it hit. When you have to draw, the deck lights up to let you know.</p><h3>Kings bounce</h3><p>Kings used to peek. Now they're your bodyguard.</p><ul><li><strong>Hit with a 2?</strong> Play a King, any suit, and the whole pile goes back to whoever threw it. You don't lose your turn. They can bounce it right back with a King of their own.</li><li><strong>Skipped, or hit by an Ace?</strong> Spend a King to shrug it off. It works even if it's your last card.</li></ul><p>The family knows this trick too.</p><h3>Multi is personal now</h3><p>Everybody has their own Multi meter. Every penalty card that hits you pushes yours up a step, all the way to <strong>x3</strong>. Make it back around to your turn without getting hit and it drops to zero. So pick on somebody, and don't let up.</p><p>The first time somebody maxes out in a hand, the lights go down and the grill goes up.</p><p>To make room for all that, your limit is about 40% higher at every table: 140 at the Kids Table, up to 294 at Abuelita's.</p><figure><img src="img/devlog/0.4.0/2-max-multi.webp" alt="Junior is having a bad night" loading="lazy"><figcaption>Junior is having a bad night</figcaption></figure><h3>Stickers, simplified</h3><ul><li><strong>Pocket stickers:</strong> tap a sticker from your book onto a card in your hand, any time, 3 times a table. It lasts the hand. The cheat meter is gone, and nobody's going to catch you.</li><li><strong>Three pack sizes:</strong> a Sheet (see 3, keep 1), a Book (see 5, keep 1) or an Album (see 5, keep 2). Knock out a head of the table and they leave you a free Album with a rare inside.</li><li><strong>Two stickers a card:</strong> one for the number, one for the suit. A new one goes over the old one.</li><li>Your sticker book holds 3. Keep a sticker for later, or put it straight on your deck.</li></ul><h3>New celebration drinks</h3><ul><li><strong>Abuelita's Champurrado is now La Olla.</strong> Every penalty card you draw drops a scoop in the pot, up to 5. Tap it, and your next draw card adds them all. Everything they fed you, served right back. Beat Abuelita once and it's on your shelf for every new run.</li><li><strong>Mari's Chocolate Almond Milk</strong> replaces her Michelada. Nut-Uh: refuse a draw penalty, twice a table.</li></ul><h3>Abuelo Tito plays dominoes</h3><p>Abuelito's Table finally has its head. Every turn <strong>Abuelo Tito</strong> has to draw, he quietly stands up a domino. At three, it's <strong>¡Capicúa!</strong>: on his next turn he plays a card and every other plain card of that suit in his hand goes with it. He won't say a word, so watch his dominoes.</p><p>Knock him out and he pours you <strong>Abuelito's Pulque</strong>. Get stuck and draw three times, and the first card of your next turn takes every other card of its number with it. Twice a table.</p><figure><img src="img/devlog/0.4.0/6-capicua.webp" alt="Three up. Uh oh." loading="lazy"><figcaption>Three up. Uh oh.</figcaption></figure><h3>Learn as you play</h3><p>The tutorial is gone. Now the game explains things the first time they happen, right when you need it. You can turn tips off or see them again in Settings.</p><h3>Around the cookout</h3><ul><li><strong>Abuelita runs the main menu now.</strong> The title was in her way.</li><li><strong>The Serving Table is organized.</strong> Plates on the gingham, stickers on the cork, drinks on the ice, and the head of the next table is introduced right there, with how to beat them.</li><li><strong>Pick your family from a map of the backyard</strong>, with every table on it.</li><li><strong>Game Log:</strong> open the pause menu to see every play, and why you had to draw.</li><li><strong>Auto Sort</strong> is in Settings if you like your hand tidy.</li><li>Casa de El Sabor is now <strong>Casa de Sabor</strong>.</li></ul><figure><img src="img/devlog/0.4.0/3-serving-table.webp" alt="A place for everything" loading="lazy"><figcaption>A place for everything</figcaption></figure><figure><img src="img/devlog/0.4.0/4-backyard-map.webp" alt="All eight tables, one backyard" loading="lazy"><figcaption>All eight tables, one backyard</figcaption></figure><figure><img src="img/devlog/0.4.0/5-abuelita-menu.webp" alt="She&#x27;s been expecting you" loading="lazy"><figcaption>She&#x27;s been expecting you</figcaption></figure><h3>Fixes</h3><ul><li><strong>Last call</strong> no longer ends before you get a turn. It runs until somebody goes out or the whole table passes in a row.</li><li>If you're stuck at last call, <strong>scraps can't land on you</strong> until you play again. Same goes for the family.</li><li><strong>Lime</strong> now saves an extra play you earn on somebody else's turn for your next one.</li><li>Knocking out Tío Beto mid-hand turns his grill off.</li><li>Tapping Lalo's Slushie no longer freezes the game, and it only says TAP when you can use it.</li></ul><p>Thanks for playing, and keep the feedback coming. The <strong>FEEDBACK</strong> button is on the main menu and at the end of every run. Save us a plate!</p></details></article>
+<article class="post" id="v0-3-1"><span class="ver">v0.3.1</span><h2>The Tweens, the Steel Cage &amp; Bloody Marys</h2><p>This one's a big plate. Table 2 finally has its own crew, the street lights turn the end of the night into a steel cage, Respect got rebalanced, and the Cooler has two new ingredients that turn Respect into a build. Every cup you mix now shows exactly what's in it.</p><figure><img src="img/devlog/0.3.1/1-cooler-art.webp" alt="Every ingredient in the Cooler now has its own painted bottle" loading="lazy"><figcaption>Every ingredient in the Cooler now has its own painted bottle</figcaption></figure><details><summary>Read the full notes</summary><h3>Table 2: The Tweens</h3><p>The second table is no longer a rerun of the kids' table. Meet <strong>The Tweens</strong>: Yesi (phone at 4%), Gabe (new braces) and their ringleader, <strong>Lalo</strong>.</p><p><strong>Lalo's trick: Snot Nose.</strong> Twice a table, when he's stuck, Lalo smudges his priciest card and plays it instead of drawing. A smudged card matches <em>any</em> suit, both ways, because nobody wants to pick it up and check. Knock him out and he raises you <strong>Lalo's Slushie</strong>: tap it when you're stuck and your own priciest card gets the smudge.</p><p>Every head of the table now wears a gold <strong>★ TRICK</strong> chip on their portrait. Hover it, right-click it or long-press it to read their trick mid-game.</p><figure><img src="img/devlog/0.3.1/3-lalo.webp" alt="Lalo, the reason you don&#x27;t touch the green card" loading="lazy"><figcaption>Lalo, the reason you don&#x27;t touch the green card</figcaption></figure><h3>Street Lights: the steel cage</h3><p>The deck is still the night's clock, and the counter now shifts green, yellow and red as it runs down. When it hits zero it's <strong>LAST CALL</strong>:</p><ul><li>Play goes on until every relative still in has passed once.</li><li><strong>The first one out wins the night.</strong> If it's you, you escape the cage. If a relative beats you to it, you're caught.</li><li>If nobody goes out, the <strong>lowest tally escapes</strong> (ties lose).</li><li>Knock out the <strong>whole table</strong> and you win outright.</li><li>In the dark, penalty draws hand out <strong>scraps</strong>: the card under the top of the discard, grayed out and stamped with its points. Scraps count toward your tally and can't be played, so they stop you going out. Comebacks are on.</li></ul><figure><img src="img/devlog/0.3.1/4-last-call.webp" alt="The clock runs down to last call" loading="lazy"><figcaption>The clock runs down to last call</figcaption></figure><h3>Respect, rebalanced</h3><p>Runs were walking out of the first table with ®35+, which made the shop way too easy. Knockouts now pay what they're worth:</p><ul><li><strong>®2 for every relative you knock out.</strong></li><li><strong>Sweep the table</strong> (knock out everyone) and that knockout Respect is <strong>doubled</strong>.</li><li>A flat <strong>®3 clear bonus</strong> at every table, plus your ®5 for showing up.</li></ul><p>So a scrappy escape at table one pays around ®7, and a clean sweep about ®15. The better you play, the better you get paid.</p><h3>New in the Cooler: Ghost Pepper Sauce &amp; Tomato Juice</h3><ul><li><strong>Ghost Pepper Sauce</strong> (finish): the first time each turn its cup fires, you earn <strong>®1</strong>.</li><li><strong>Tomato Juice</strong> (base): fires whenever a relative draws, and its penalty grows <strong>+1 for every ®10 you're holding</strong> (up to +3). Saving up makes it hit harder.</li></ul><p>And they're the start of a family of exact recipes:</p><ul><li><strong>Tomato + Lemon = Virgin Mary.</strong> No kick yet.</li><li><strong>Add Vodka = Bloody Mary.</strong> Now every <strong>®5</strong> you hold counts.</li><li><strong>Add Ghost Pepper = Scary Spicy Bloody Mary.</strong> Every ®5 counts <em>and</em> the pepper pays <strong>®2</strong>.</li></ul><p>The Cooler also opens up as you go: Pour 1 from the first table, spirits from table 4, finishes from table 7.</p><h3>Mixers: pour them yourself</h3><p>The Cooler doesn't pour for you anymore. A base still starts a cup on the spot, but everything else goes on your <strong>Mixer Shelf</strong> (3 slots, kept all run). At any Serving Table, hit <strong>POUR</strong> or tap a cup, and the picker shows what each cup would become ("makes a Paloma!"). You can buy a mixer before you own a cup that takes it, so you can plan a cocktail ahead, or sell a mixer back for half.</p><h3>Cups you can read at a glance</h3><p>Every cup is now drawn as a real glass: each pour is its own layer of colour, fizzy pours bubble, and the glass sloshes when it fires.</p><figure><img src="img/devlog/0.3.1/2-cups.webp" alt="Layers, fizz and a gold star for cocktails" loading="lazy"><figcaption>Layers, fizz and a gold star for cocktails</figcaption></figure><p>At the table:</p><ul><li>Every cup that fires <strong>pops its name</strong> with what set it off, yours with sips left (back-to-back fires chain up). Relatives' cups pop over their portraits.</li><li><strong>Point at a card</strong> you can play, or at the deck, and the cups it would fire <strong>glow FIRES!</strong> (or <strong>MAYBE</strong> when a draw only fires on half the deck).</li></ul><h3>Fixes</h3><ul><li>When the street lights left you with a penalty and no deck, there was nothing to tap: it only worked from the keyboard, and on phones you were stuck. The empty deck now stays on the table, dimmed, and tapping it takes the penalty as scraps.</li><li>The Reload Bomb always goes off when your hand empties while there are still cards to reload from.</li><li>Long cup and ingredient names wrap onto two lines instead of getting cut off.</li></ul><p>Thanks for playing, and keep the feedback coming. The <strong>FEEDBACK</strong> button is on the main menu and at the end of every run. Save us a plate!</p></details></article>
+<article class="post" id="v0-2-5"><span class="ver">v0.2.5</span><h2>Celebration Drinks, Sangria &amp; a Cleaner Table</h2><p>LOCOCHO is now in <strong>Early Access</strong>! This update makes beating a head of the table feel like a real win, adds a new drink to the Cooler, and gathers everything you're holding into one spot.</p><figure><img src="img/devlog/0.2.5/1-power-up-block.webp" alt="All your power-ups in one corner" loading="lazy"><figcaption>All your power-ups in one corner</figcaption></figure><details><summary>Read the full notes</summary><h3>Celebration Drinks</h3><p>Knock a head of the table out and they raise you a drink, themed on their own trick (a little weaker, they're not <em>that</em> generous). It sits in a new <strong>6th drink slot</strong> with a gold star, so it never takes one of your regular slots. Every drink you win goes on a shelf, and you can <strong>SWAP</strong> which one you bring before you sit down at the next table. They can't be bought or sold.</p><ul><li><strong>Mari's Michelada</strong> (2 per table): stuck with nothing to play? Tap it before you draw and your worst card goes down as a copy of the top card, effect and all. It fills your cheat meter, though. Get caught and the card comes back and you draw 3.</li><li><strong>Ramiro's Round</strong> (2 per table): when you take a penalty draw, the next round's on you: everyone else draws 2.</li><li><strong>Bertha's Jamaica</strong> (3 per table): your own lotería tabla. Fill 5 beans and everyone else draws 1.</li><li><strong>Beto's Grill-side Cola</strong> (3 per table): your own grill. Relatives who play the grilled suit draw 1. Only works at a table with no grill master.</li><li><strong>Abuelita's Champurrado</strong>: her Bendición, for you. It's waiting for you at the next family... 👀</li></ul><figure><img src="img/devlog/0.2.5/2-celebration-slot.webp" alt="Your celebration drink sits in the gold slot. SWAP picks which one comes with you." loading="lazy"><figcaption>Your celebration drink sits in the gold slot. SWAP picks which one comes with you.</figcaption></figure><h3>New in the Cooler: Sangria</h3><p><strong>Sangria</strong> has you seeing double. Tap it while a draw penalty is on you, and your 2s and Jokers can stack it right back, even at tables where the house says no stacking. 3 sips per table.</p><p>When a table doesn't allow stacking, the prompt now says <strong>NO STACKING HERE</strong>, so a 2 you just stickered won't leave you wondering why you can't throw it.</p><h3>Everything in one corner</h3><p>Your name, sticker book, plates and drinks now sit together in the bottom-left. Drinks read left to right in one row, with your celebration drink last. No more hunting around the table for what you've got.</p><h3>Achievements</h3><p>There are now <strong>30 achievements</strong> to chase, from your first bite of a plate to catching Mari red-handed. Find them on the main menu.</p><h3>Fixes</h3><ul><li><strong>HEAD HOME</strong> after you bust now takes you back to the main menu, instead of starting a new run.</li><li>The tutorial's power-ups no longer stretch out of place.</li></ul><figure><img src="img/devlog/0.2.5/3-early-access-menu.webp" alt="Early Access, freshly stamped" loading="lazy"><figcaption>Early Access, freshly stamped</figcaption></figure><h3>More to come</h3><p>Clear Abuelita's table and she'll tell you herself: this cookout's just getting started. More families, new heads and their tricks, more house rules, and a lot more to eat and drink are on the way.</p><figure><img src="img/devlog/0.2.5/4-more-to-come.webp" alt="Clear Abuelita&#x27;s table to see this screen" loading="lazy"><figcaption>Clear Abuelita&#x27;s table to see this screen</figcaption></figure><p>Thanks for playing, and keep the feedback coming. The <strong>FEEDBACK</strong> button is on the main menu and at the end of every run. Save us a plate!</p></details></article>
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div data-view="about" hidden>
+  <section class="band paper">
+    <div class="wrap split">
+      <img src="img/afrodawn-logo.webp" alt="AfroDawn Game Studio logo" class="about-logo" width="600" height="553" loading="lazy">
+      <div>
+        <h1>About AfroDawn Games</h1>
+        <p class="lede">AfroDawn Games is an independent game studio. We make games with big personality, built on the things people already love: the card games at the cookout, the trash talk across the table, the relative who always cheats.</p>
+        <p class="lede">LOCOCHO is our first game, a Crazy 8s roguelike that's free to play right here and on itch.io. It's in Early Access and grows with every update, so tell us what you think.</p>
+        <div class="btns"><a class="btn" href="https://afrodawngames.itch.io/">Follow us on itch.io</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> AfroDawn Games</span>
+    <nav aria-label="Footer">
+      <a href="#lococho">Play LOCOCHO</a>
+      <a href="#devlog">Devlog</a>
+      <a href="https://afrodawngames.itch.io/">itch.io</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const views=[...document.querySelectorAll('[data-view]')];
+  const names=views.map(v=>v.dataset.view);
+  const route=()=>{
+    const h=location.hash.slice(1);
+    const post=h&&document.getElementById(h);
+    const name=names.includes(h)?h:(post&&post.closest('[data-view]')?post.closest('[data-view]').dataset.view:'home');
+    views.forEach(v=>v.hidden=v.dataset.view!==name);
+    document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(post&&!names.includes(h))post.scrollIntoView();else window.scrollTo(0,0);
+  };
+  addEventListener('hashchange',route);route();
+
+  const player=document.getElementById('player'),play=document.getElementById('play'),fs=document.getElementById('fs');
+  play.addEventListener('click',()=>{
+    const f=document.createElement('iframe');
+    f.src='games/lococho/index.html';
+    f.title='LOCOCHO game';
+    f.allow='fullscreen; autoplay; gamepad';
+    f.setAttribute('allowfullscreen','');
+    player.appendChild(f);
+    document.getElementById('start').remove();
+    fs.hidden=false;
+    f.focus();
+  });
+  fs.addEventListener('click',()=>{
+    const el=player.querySelector('iframe')||player;
+    try{const p=el.requestFullscreen?.();p&&p.catch(()=>{});}catch(e){}
+  });
+
+  const gal=document.getElementById('gallery');
+  const step=d=>{const fig=gal.querySelector('figure');gal.scrollBy({left:d*(fig?fig.getBoundingClientRect().width+16:300),behavior:'smooth'});};
+  document.querySelectorAll('[data-gal]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.gal)));
+  gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

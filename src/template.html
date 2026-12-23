@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfroDawn Games</title>
+<meta name="claude:search" content="The website for AfroDawn Games, an independent game studio, featuring its first game LOCOCHO, a free Crazy 8s roguelike set at a family cookout. Visitors can play the game in the browser, read the devlog of update notes and learn about the studio. Warm night-time cookout look with sunset orange, string lights and cartoon card art, like an indie game studio homepage or itch.io-style game page.">
+<meta name="description" content="AfroDawn Games is an independent game studio. Play LOCOCHO, the Crazy 8s roguelike, free in your browser.">
+<meta property="og:title" content="AfroDawn Games: play LOCOCHO free">
+<meta property="og:description" content="Crazy 8s. Cookout rules. A free card roguelike you can play right in your browser.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#1d0f17;--night2:#2b1c0f;--wood:#4a2f17;--paper:#fbf2db;--ink:#3a1e10;--hot:#ff8c1f;--deep:#db4a14;--gold:#ffc94a;--soft:#e9d6b8;--line:rgba(251,242,219,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--night);color:var(--paper);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:.01em;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,56px)}h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:24px}
+a{color:var(--gold)}a:hover{color:var(--hot)}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:48px;padding:.6em 1.4em;border-radius:14px;font:22px/1 "Luckiest Guy",Impact,sans-serif;letter-spacing:.02em;text-decoration:none;border:0;cursor:pointer;background:var(--hot);color:var(--ink);box-shadow:0 5px 0 var(--deep);transition:transform .12s}
+.btn:hover{color:var(--ink);transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--deep)}
+.btn.alt{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px var(--paper)}
+.btn.alt:hover{color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(29,15,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--paper);font:22px/1 "Luckiest Guy",Impact,sans-serif;margin-right:auto}
+.brand img{width:44px;height:44px;object-fit:contain}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--paper);text-decoration:none;font-weight:800;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover,nav a[aria-current=page]{background:rgba(255,140,31,.16);color:var(--gold)}
+
+/* hero */
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;background:#120a0e url(img/hero.webp) center 30%/cover no-repeat;isolation:isolate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(29,15,23,0) 30%,rgba(29,15,23,.75) 68%,var(--night) 100%)}
+.hero .wrap{width:100%;padding-block:40px 56px}
+.hero img.logo{width:min(560px,90%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+.hero p{font-size:clamp(18px,2.2vw,22px);font-weight:700;max-width:34em;margin:.6em 0 1.2em;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+
+/* bands */
+section.band{padding:clamp(48px,7vw,88px) 0}
+.band.wood{background:linear-gradient(180deg,var(--night2),#24160b)}
+.band.paper{background:var(--paper);color:var(--ink)}
+.band.paper a{color:var(--deep)}
+.lede{font-size:19px;max-width:42em;color:var(--soft)}
+.paper .lede{color:var(--ink)}
+
+/* games grid */
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px;margin-top:28px}
+.card{background:#2a1810;border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{aspect-ratio:920/430;object-fit:cover;width:100%}
+.card .body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .body p{margin:0;color:var(--soft)}
+.card .body .btns{margin-top:auto;padding-top:8px}
+.tag{display:inline-block;background:var(--hot);color:var(--ink);font-weight:800;font-size:14px;padding:3px 10px;border-radius:999px;align-self:flex-start}
+.card.soon{border-style:dashed;justify-content:center;align-items:center;text-align:center;min-height:280px;background:repeating-linear-gradient(45deg,#24140d 0 18px,#2a1810 18px 36px)}
+.card.soon .body{align-items:center;justify-content:center}
+
+/* split */
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(24px,4vw,56px);align-items:center}
+
+/* game page */
+.player{position:relative;aspect-ratio:16/9;width:100%;border-radius:20px;overflow:hidden;background:#120a0e url(img/lococho-key-art.webp) center/cover;border:3px solid var(--wood);box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.player .start{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:radial-gradient(circle,rgba(0,0,0,.15),rgba(0,0,0,.55))}
+.player .start .btn{font-size:clamp(24px,4vw,36px);padding:.6em 1.6em}
+.player .start small{font-weight:800;text-shadow:0 2px 6px #000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000}
+.player-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:14px 0 0}
+.player-bar span{color:var(--soft);font-weight:700}
+.small-btn{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--paper);background:transparent;color:var(--paper);font:800 16px Nunito,sans-serif;cursor:pointer}
+.small-btn:hover{border-color:var(--gold);color:var(--gold)}
+.feats{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.feats li{background:#fff8e8;border-radius:16px;padding:18px 20px;border-left:6px solid var(--hot)}
+.feats b{display:block;font:22px/1.1 "Luckiest Guy",Impact,sans-serif;font-weight:400;color:var(--deep);margin-bottom:4px}
+.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.gallery figure{flex:0 0 min(86%,640px);scroll-snap-align:start;margin:0}
+.gallery img{border-radius:14px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.gallery figcaption{font-size:15px;color:var(--soft);margin-top:6px}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.gal-head h2{margin:0}
+
+/* devlog */
+.post{background:#2a1810;border:2px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,36px);margin-top:28px}
+.post .ver{display:inline-block;background:var(--hot);color:var(--ink);font-weight:800;font-size:14px;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.post h2{font-size:clamp(26px,3.6vw,38px)}
+.post h3{color:var(--gold);margin-top:1.4em}
+.post p,.post li{max-width:44em}
+.post img{border-radius:14px;margin:18px 0 4px}
+.post figcaption{font-size:15px;color:var(--soft);margin-bottom:12px}
+.post details{margin-top:14px}
+.post summary{cursor:pointer;font-weight:800;color:var(--gold);min-height:44px;display:flex;align-items:center}
+.post code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:6px}
+.teaser{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(20px,3vw,40px);align-items:center}
+.teaser img{border-radius:18px}
+
+/* about */
+.about-logo{width:min(360px,80%);margin:0 auto}
+
+footer{background:#120a0e;padding:36px 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+footer nav a{font-weight:700}
+
+[data-view][hidden]{display:none!important}
+@media(max-width:600px){header .wrap{padding-block:6px}.brand span{display:none}nav a{padding:8px 9px;font-size:15px}.hero{min-height:62vh;background-position:62% 30%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="img/afrodawn-logo.webp" alt="" width="44" height="44"><span>AfroDawn Games</span></a>
+    <nav aria-label="Main">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#lococho" data-nav="lococho">LOCOCHO</a>
+      <a href="#devlog" data-nav="devlog">Devlog</a>
+      <a href="#about" data-nav="about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<div data-view="home">
+  <section class="hero">
+    <div class="wrap">
+      <img class="logo" src="img/lococho-logo.webp" alt="LOCOCHO: Crazy 8s. Cookout rules." width="900" height="380">
+      <p>The Crazy 8s roguelike. Take on the whole family, one cookout table at a time. Free to play right in your browser.</p>
+      <div class="btns">
+        <a class="btn" href="#lococho">Play now</a>
+        <a class="btn alt" href="https://afrodawngames.itch.io/lococho">Also on itch.io</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Our games</h2>
+      <p class="lede">Made by AfroDawn Games. Free to play, with more on the way.</p>
+      <div class="games">
+        <article class="card">
+          <img src="img/lococho-wide.webp" alt="Abuelita and the family holding their cards at the cookout" width="920" height="430" loading="lazy">
+          <div class="body">
+            <span class="tag">Early Access · v__VERSION__</span>
+            <h3>LOCOCHO</h3>
+            <p>Crazy 8s at the family cookout. Beat every relative at every table, mix drinks for power-ups, and make it out before the street lights come on.</p>
+            <div class="btns"><a class="btn" href="#lococho">Play free</a></div>
+          </div>
+        </article>
+        <article class="card soon">
+          <div class="body">
+            <h3>Next game</h3>
+            <p>Something new is on the grill. Follow the devlog to hear about it first.</p>
+            <a class="btn alt" href="#devlog">Read the devlog</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wood">
+    <div class="wrap teaser">
+      __LATEST_TEASER__
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap split">
+      <img src="img/afrodawn-logo.webp" alt="AfroDawn Game Studio logo" class="about-logo" width="600" height="553" loading="lazy">
+      <div>
+        <h2>Who we are</h2>
+        <p class="lede">AfroDawn Games is an independent studio making games with big personality and a lot of heart. We take the games people grew up playing with family and turn them into something new.</p>
+        <a class="btn" href="#about">More about us</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LOCOCHO -->
+<div data-view="lococho" hidden>
+  <section class="band">
+    <div class="wrap">
+      <h1>LOCOCHO</h1>
+      <div class="player" id="player">
+        <div class="start" id="start">
+          <button class="btn" id="play" type="button">Play LOCOCHO</button>
+          <small>Free · plays in your browser</small>
+        </div>
+      </div>
+      <div class="player-bar">
+        <span>Version __VERSION__ Early Access</span>
+        <div class="btns">
+          <button class="small-btn" id="fs" type="button" hidden>Full screen</button>
+          <a class="small-btn" style="display:inline-flex;align-items:center;text-decoration:none" href="https://afrodawngames.itch.io/lococho">Also on itch.io</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band paper">
+    <div class="wrap">
+      <h2>Crazy 8s. Cookout rules.</h2>
+      <p class="lede">Everybody knows Crazy 8s. Nobody knows it like this family. Sit down at their picnic tables, match suits and numbers, and knock every relative out of the game before the night runs out.</p>
+      <ul class="feats">
+        <li><b>A table for every crowd</b>From the kids' swing set to Abuelita's patio, each table has its own crew, and every head of the table has a trick up their sleeve.</li>
+        <li><b>Mix your drinks</b>Grab ingredients from the Cooler and mix them into cocktails that bend the rules in your favor.</li>
+        <li><b>The sky is the clock</b>The sun goes down as the deck runs out. When the street lights come on, it's last call.</li>
+        <li><b>Earn their Respect</b>Win Respect for every knockout and spend it in the shop to build a stronger run.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band wood">
+    <div class="wrap">
+      <div class="gal-head">
+        <h2>Around the cookout</h2>
+        <div class="btns"><button class="small-btn" type="button" data-gal="-1" aria-label="Previous picture">Previous</button><button class="small-btn" type="button" data-gal="1" aria-label="Next picture">Next</button></div>
+      </div>
+      <div class="gallery" id="gallery" tabindex="0" aria-label="LOCOCHO screenshots">
+        <figure><img src="img/devlog/0.4.0/1-new-table.webp" alt="The picnic table, with drinks standing on the wood" loading="lazy" width="1100" height="619"><figcaption>The new table, with your drinks right on the wood</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/4-backyard-map.webp" alt="Map of all eight tables in one backyard" loading="lazy" width="1100" height="619"><figcaption>All eight tables, one backyard</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/2-max-multi.webp" alt="A relative having a bad night" loading="lazy" width="1100" height="619"><figcaption>Junior is having a bad night</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/6-capicua.webp" alt="Abuelo Tito's dominoes, three up" loading="lazy" width="1100" height="619"><figcaption>Abuelo Tito plays dominoes</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/3-serving-table.webp" alt="The serving table" loading="lazy" width="1100" height="619"><figcaption>A place for everything</figcaption></figure>
+        <figure><img src="img/devlog/0.4.0/5-abuelita-menu.webp" alt="Abuelita on the menu screen" loading="lazy" width="1100" height="619"><figcaption>She's been expecting you</figcaption></figure>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DEVLOG -->
+<div data-view="devlog" hidden>
+  <section class="band">
+    <div class="wrap">
+      <h1>Devlog</h1>
+      <p class="lede">Every LOCOCHO update, with what changed and why.</p>
+      __DEVLOG_POSTS__
+    </div>
+  </section>
+</div>
+
+<!-- ABOUT -->
+<div data-view="about" hidden>
+  <section class="band paper">
+    <div class="wrap split">
+      <img src="img/afrodawn-logo.webp" alt="AfroDawn Game Studio logo" class="about-logo" width="600" height="553" loading="lazy">
+      <div>
+        <h1>About AfroDawn Games</h1>
+        <p class="lede">AfroDawn Games is an independent game studio. We make games with big personality, built on the things people already love: the card games at the cookout, the trash talk across the table, the relative who always cheats.</p>
+        <p class="lede">LOCOCHO is our first game, a Crazy 8s roguelike that's free to play right here and on itch.io. It's in Early Access and grows with every update, so tell us what you think.</p>
+        <div class="btns"><a class="btn" href="https://afrodawngames.itch.io/">Follow us on itch.io</a></div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> AfroDawn Games</span>
+    <nav aria-label="Footer">
+      <a href="#lococho">Play LOCOCHO</a>
+      <a href="#devlog">Devlog</a>
+      <a href="https://afrodawngames.itch.io/">itch.io</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+{
+  const views=[...document.querySelectorAll('[data-view]')];
+  const names=views.map(v=>v.dataset.view);
+  const route=()=>{
+    const h=location.hash.slice(1);
+    const post=h&&document.getElementById(h);
+    const name=names.includes(h)?h:(post&&post.closest('[data-view]')?post.closest('[data-view]').dataset.view:'home');
+    views.forEach(v=>v.hidden=v.dataset.view!==name);
+    document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+    if(post&&!names.includes(h))post.scrollIntoView();else window.scrollTo(0,0);
+  };
+  addEventListener('hashchange',route);route();
+
+  const player=document.getElementById('player'),play=document.getElementById('play'),fs=document.getElementById('fs');
+  play.addEventListener('click',()=>{
+    const f=document.createElement('iframe');
+    f.src='games/lococho/index.html';
+    f.title='LOCOCHO game';
+    f.allow='fullscreen; autoplay; gamepad';
+    f.setAttribute('allowfullscreen','');
+    player.appendChild(f);
+    document.getElementById('start').remove();
+    fs.hidden=false;
+    f.focus();
+  });
+  fs.addEventListener('click',()=>{
+    const el=player.querySelector('iframe')||player;
+    try{const p=el.requestFullscreen?.();p&&p.catch(()=>{});}catch(e){}
+  });
+
+  const gal=document.getElementById('gallery');
+  const step=d=>{const fig=gal.querySelector('figure');gal.scrollBy({left:d*(fig?fig.getBoundingClientRect().width+16:300),behavior:'smooth'});};
+  document.querySelectorAll('[data-gal]').forEach(b=>b.addEventListener('click',()=>step(+b.dataset.gal)));
+  gal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>

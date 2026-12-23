@@ -1,0 +1,161 @@
+# Builds the AfroDawn Games site and publishes it to GitHub Pages.
+#
+# Where LOCOCHO's web build comes from:
+# - With the LOCOCHO_READ_TOKEN secret set (a read-only token for AfroDawn/LOCOCHO),
+#   it exports the game from LOCOCHO's main branch with Godot, and copies in LOCOCHO's
+#   devlog notes. Every 6 hours it checks LOCOCHO for a new version (config/version in
+#   project.godot) or new devlog notes, and rebuilds only when something changed.
+# - Without the secret, it uses the newest lococho-web-*.zip attached to this repo's releases.
+#
+# Run it by hand any time from the Actions tab: "Build and publish the site" > Run workflow.
+
+name: Build and publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */6 * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  GODOT_VERSION: "4.7.2"
+  LOCOCHO_REPO: AfroDawn/LOCOCHO
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Check what changed in LOCOCHO
+        id: check
+        env:
+          LOCOCHO_TOKEN: ${{ secrets.LOCOCHO_READ_TOKEN }}
+          LIVE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          if [ -z "$LOCOCHO_TOKEN" ]; then
+            echo "source=release" >> "$GITHUB_OUTPUT"
+            echo "skip=${{ github.event_name == 'schedule' }}" >> "$GITHUB_OUTPUT"
+            echo "No LOCOCHO_READ_TOKEN secret: using the game build from this repo's releases."
+            exit 0
+          fi
+          echo "source=lococho" >> "$GITHUB_OUTPUT"
+          version=$(GH_TOKEN="$LOCOCHO_TOKEN" gh api "repos/$LOCOCHO_REPO/contents/project.godot?ref=main" -H "Accept: application/vnd.github.raw" \
+            | sed -n 's/^config\/version="\(.*\)"/\1/p')
+          devlog=$(GH_TOKEN="$LOCOCHO_TOKEN" gh api "repos/$LOCOCHO_REPO/git/trees/main" --jq '.tree[] | select(.path=="devlog") | .sha')
+          stamp="$version|$devlog"
+          live=$(curl -fsS "$LIVE_URL/games/lococho/build.txt" || true)
+          echo "LOCOCHO now: $stamp"
+          echo "Live site:   ${live:-none}"
+          echo "stamp=$stamp" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$stamp" = "$live" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Nothing new in LOCOCHO, so there's nothing to publish."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # --- Game build from LOCOCHO's source ---
+      - name: Get LOCOCHO
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.source == 'lococho'
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.LOCOCHO_REPO }}
+          ref: main
+          token: ${{ secrets.LOCOCHO_READ_TOKEN }}
+          path: lococho
+          persist-credentials: false
+
+      - name: Cache Godot export templates
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.source == 'lococho'
+        id: templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.stable
+          key: godot-web-templates-${{ env.GODOT_VERSION }}
+
+      - name: Install Godot
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.source == 'lococho'
+        run: |
+          base="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          curl -fsSL -o godot.zip "$base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && mv "Godot_v${GODOT_VERSION}-stable_linux.x86_64" "$RUNNER_TEMP/godot" && rm godot.zip
+          if [ "${{ steps.templates.outputs.cache-hit }}" != "true" ]; then
+            dest="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+            mkdir -p "$dest"
+            curl -fsSL -o templates.tpz "$base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+            unzip -ojq templates.tpz 'templates/web_*' 'templates/version.txt' -d "$dest"
+            rm templates.tpz
+          fi
+
+      - name: Export LOCOCHO for the web
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.source == 'lococho'
+        run: |
+          out="$GITHUB_WORKSPACE/game"
+          mkdir -p "$out"
+          "$RUNNER_TEMP/godot" --headless --path lococho --import || true
+          "$RUNNER_TEMP/godot" --headless --path lococho --export-release "Web" "$out/index.html"
+          test -s "$out/index.pck" && test -s "$out/index.html"
+          ls -la "$out"
+
+      - name: Bring in LOCOCHO's devlog notes
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.source == 'lococho'
+        run: |
+          pip install --quiet pillow
+          python3 tools/import_devlog.py lococho/devlog
+
+      # --- Game build from this repo's releases (until the token is set up) ---
+      - name: Get the game build from releases
+        if: steps.check.outputs.skip != 'true' && steps.check.outputs.source == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dl game
+          gh release download --repo "${{ github.repository }}" --pattern 'lococho-web-*.zip' --dir dl
+          unzip -q dl/*.zip -d game
+          test -s game/index.pck
+
+      # --- Put the site together ---
+      - name: Build the site
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          python3 tools/build.py
+          mkdir -p _site/games
+          cp -r index.html img _site/
+          cp -r game _site/games/lococho
+          echo -n "${{ steps.check.outputs.stamp }}" > _site/games/lococho/build.txt
+          du -sh _site
+
+      - name: Upload the site
+        if: steps.check.outputs.skip != 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
